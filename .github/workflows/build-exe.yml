@@ -1,0 +1,30 @@
+name: Construire le .exe Windows
+
+on:
+  workflow_dispatch:        # bouton "Run workflow" dans l'onglet Actions
+  push:
+    tags: ["v*"]            # ou automatiquement quand tu crées une version (ex. v1.0.1)
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build:win
+      - name: Fichiers .exe téléchargeables
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeyCut-Windows
+          path: dist/*.exe
+      - name: Ajouter les .exe à la Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe

@@ -1,0 +1,48 @@
+{
+  "name": "keycut",
+  "productName": "KeyCut",
+  "version": "1.0.0",
+  "description": "Assistant de montage pour Premiere Pro et Final Cut Pro",
+  "author": "Cassandra Artiglonde",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "fr.keycut.app",
+    "productName": "KeyCut",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "css/**",
+      "js/**",
+      "main.js",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "KeyCut-portable-${version}.exe"
+    },
+    "nsis": {
+      "artifactName": "KeyCut-Setup-${version}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vtnz2309-ux/KeyCut.git"
+  },
+  "homepage": "https://vtnz2309-ux.github.io/KeyCut/"
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyCut : aide au montage Premiere Pro et Final Cut Pro</title>
+  <meta name="description" content="Raccourcis, guides pas à pas, réglages d'export et dépannage pour Adobe Premiere Pro et Final Cut Pro." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">▶</span>
+      <div>
+        <h1>KeyCut</h1>
+        <p>Ton assistant de montage pour Premiere Pro et Final Cut Pro</p>
+      </div>
+    </div>
+    <div class="switches">
+      <div class="seg" id="appSwitch" role="group" aria-label="Logiciel">
+        <button data-app="premiere" class="active">Premiere Pro</button>
+        <button data-app="finalcut">Final Cut Pro</button>
+      </div>
+      <div class="seg" id="osSwitch" role="group" aria-label="Système">
+        <button data-os="win" class="active">Windows</button>
+        <button data-os="mac">Mac</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="raccourcis" class="active">⌨️ Raccourcis</button>
+    <button data-tab="guides">📘 Guides</button>
+    <button data-tab="export">📤 Export</button>
+    <button data-tab="depannage">🛠️ Dépannage</button>
+    <button data-tab="quiz">🎯 Quiz</button>
+  </nav>
+
+  <main>
+    <!-- RACCOURCIS -->
+    <section id="raccourcis" class="panel active">
+      <div class="tip" id="tipOfDay"></div>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Rechercher un raccourci (ex. couper, vitesse, export)…" />
+        <select id="catFilter"><option value="">Toutes les catégories</option></select>
+        <label class="check"><input type="checkbox" id="favOnly" /> ★ Favoris</label>
+      </div>
+      <p class="note" id="osNote"></p>
+      <div id="shortcutList" class="grid"></div>
+    </section>
+
+    <!-- GUIDES -->
+    <section id="guides" class="panel">
+      <div id="guideList" class="cards"></div>
+    </section>
+
+    <!-- EXPORT -->
+    <section id="export" class="panel">
+      <h2>Quels réglages pour exporter ?</h2>
+      <p class="muted">Choisis où ta vidéo va être publiée.</p>
+      <div class="chips" id="exportChips"></div>
+      <div id="exportResult"></div>
+    </section>
+
+    <!-- DEPANNAGE -->
+    <section id="depannage" class="panel">
+      <input type="search" id="probSearch" placeholder="Décris ton problème (ex. lag, son décalé, flou)…" />
+      <div id="probList"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="panel">
+      <h2>Teste tes raccourcis</h2>
+      <p class="muted">Quel est le raccourci pour cette action ?</p>
+      <div class="quiz-box">
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-foot">
+          <span id="quizScore">Score : 0 / 0</span>
+          <button id="quizNext" class="btn">Question suivante →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Projet open source. Une erreur ou une idée ? Ouvre une <em>issue</em> ou propose une <em>pull request</em> sur GitHub.<br />
+    Premiere Pro est une marque d'Adobe ; Final Cut Pro est une marque d'Apple. Ce projet n'est affilié ni à l'un ni à l'autre.
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
